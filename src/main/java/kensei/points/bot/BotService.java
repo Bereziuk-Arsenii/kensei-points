@@ -23,7 +23,7 @@ public class BotService {
 
     @Transactional
     public void finish(int aka, int red, int ao, int blue) {
-        if (aka == ao) throw new IllegalArgumentException();
+        if (aka == ao || red < 0 || blue < 0) throw new IllegalArgumentException();
         // Lock participant rows in a consistent order across judges.
         if (aka < ao) {
             credit(aka, red);
@@ -35,7 +35,7 @@ public class BotService {
     }
 
     private void credit(int id, int points) {
-        if (repository.addPoints(id, points) != 1) throw new IllegalStateException("Спортсмена видалено зі списку");
+        if (repository.recordBout(id, points) != 1) throw new IllegalStateException("Спортсмена видалено зі списку");
     }
 
     @Transactional
@@ -60,24 +60,6 @@ public class BotService {
     }
 
     List<String> results() {
-        var all = repository.ranking();
-        var chunks = new ArrayList<String>();
-        var message = new StringBuilder("Рейтинг спортсменів\n");
-        int place = 0, previous = -1;
-        for (int i = 0; i < all.size(); i++) {
-            var p = all.get(i);
-            int points = Objects.requireNonNullElse(p.getPoints(), 0);
-            if (i == 0 || points != previous) place = i + 1;
-            previous = points;
-            var line = place + ". " + p.getFullName() + " — " + points + "\n";
-            if (message.length() + line.length() > 4096) {
-                chunks.add(message.toString());
-                message.setLength(0);
-            }
-            message.append(line);
-        }
-        if (all.isEmpty()) message.append("Список спортсменів порожній.");
-        chunks.add(message.toString());
-        return chunks;
+        return RankingList.format(repository.ranking());
     }
 }

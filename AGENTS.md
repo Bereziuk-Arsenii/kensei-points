@@ -10,7 +10,7 @@ Kensei Points is a Java 21 Spring Boot Telegram bot for scoring karate bouts. Ap
 - `./mvnw package` runs tests and creates the executable JAR under `target/`.
 - `./mvnw spring-boot:run` starts the Telegram bot locally.
 
-Set `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `BOT_TOKEN`, and `BOT_CREATOR_ID` through your environment or local IDE run configuration. Hibernate validates the schema on startup. Provision a `participants` table with `id SERIAL PRIMARY KEY`, `full_name VARCHAR(255) NOT NULL`, and `points INTEGER DEFAULT 0`. Enable inline mode for the Telegram bot and run one polling instance per token to avoid a 409 conflict. Keep tokens and database credentials out of commits.
+Set `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`, `BOT_TOKEN`, and `BOT_CREATOR_ID` through your environment or local IDE run configuration. Hibernate validates the schema on startup. Apply `docker/postgres/01-init.sql` to provision the `participants` table. Enable inline mode for the Telegram bot and run one polling instance per token to avoid a 409 conflict. Keep tokens and database credentials out of commits.
 
 ## Coding Style
 

@@ -9,10 +9,17 @@ import org.springframework.data.jpa.repository.Query;
 public interface ParticipantRepository extends JpaRepository<ParticipantEntity, Integer> {
     List<ParticipantEntity> findByFullNameStartingWithIgnoreCaseOrderByFullNameAscIdAsc(String prefix, Pageable page);
 
-    @Query("select p from ParticipantEntity p order by coalesce(p.points, 0) desc, p.fullName, p.id")
+    @Query("select p from ParticipantEntity p order by (p.bestBoutPoints + p.secondBestBoutPoints) desc, p.fullName, p.id")
     List<ParticipantEntity> ranking();
 
     @Modifying
-    @Query("update ParticipantEntity p set p.points = coalesce(p.points, 0) + :delta where p.id = :id")
-    int addPoints(int id, int delta);
+    @Query(value = """
+            UPDATE participants
+            SET points = COALESCE(points, 0) + :score,
+                bout_count = bout_count + 1,
+                best_bout_points = GREATEST(best_bout_points, :score),
+                second_best_bout_points = GREATEST(second_best_bout_points, LEAST(best_bout_points, :score))
+            WHERE id = :id
+            """, nativeQuery = true)
+    int recordBout(int id, int score);
 }

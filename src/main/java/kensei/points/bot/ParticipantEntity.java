@@ -19,4 +19,17 @@ public class ParticipantEntity {
 
     @Column(name = "points")
     private Integer points = 0;
+
+    @Column(name = "bout_count", nullable = false)
+    private int boutCount;
+
+    @Column(name = "best_bout_points", nullable = false)
+    private int bestBoutPoints;
+
+    @Column(name = "second_best_bout_points", nullable = false)
+    private int secondBestBoutPoints;
+
+    int rating() {
+        return bestBoutPoints + secondBestBoutPoints;
+    }
 }

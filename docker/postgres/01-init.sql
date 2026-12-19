@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS participants (
+    id SERIAL PRIMARY KEY,
+    full_name VARCHAR(255) NOT NULL,
+    points INTEGER DEFAULT 0
+);

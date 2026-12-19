@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: kensei-points-bot
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 12
+      minimum-idle: 12
+      connection-timeout: 15000
+      max-lifetime: 600000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+telegram:
+  bot:
+    token: ${BOT_TOKEN}
+    creator-id: ${BOT_CREATOR_ID}
